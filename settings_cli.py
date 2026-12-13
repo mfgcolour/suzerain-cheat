@@ -186,7 +186,7 @@ def display_comment(path_parts, comments):
 
 
 def main():
-    """Prompt for the file, then run the navigation and editing CLI."""
+    #Prompt for the file, then run the navigation and editing CLI.
     folder = input("Folder containing the file: ").strip()
     filename = input("File name: ").strip()
     file_path = Path(folder).expanduser() / filename
@@ -195,7 +195,7 @@ def main():
         print(f"File not found: {file_path}")
         return
 
-    # Shared comments file in the directory from which the script was launched.
+    #Comments path, default is in the same folder as script
     comments_path = Path.cwd() / "comments.json"
 
     original_text, tree, entries, matches = load_file(file_path)
@@ -213,7 +213,7 @@ def main():
 
 
     current_path = []
-
+   #Commands
     while True:
         location = "/" + "/".join(current_path)
         command = input(f"{location}> ").strip()
@@ -302,6 +302,7 @@ def main():
         elif command.startswith("#"):
             # Save a comment for the current path immediately.
             # An empty comment removes that path's comment.
+            #Currently only one comment per path, may change in future
             comment = command[1:].strip()
             key = comment_key(current_path)
 
